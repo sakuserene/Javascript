@@ -1,0 +1,2297 @@
+# JavaScript Plain Loops â€” Practical Loop Patterns
+
+Learn to solve practical problems using plain loops, without array processing methods.
+
+## Table of contents
+
+1. [Repeating operations](#1-repeating-operations)
+
+2. [Generating sequences](#2-generating-sequences)
+
+3. [Collecting values in arrays](#3-collecting-values-in-arrays)
+
+4. [Counting](#4-counting)
+
+5. [Accumulation](#5-accumulation)
+
+6. [Calculating averages](#6-calculating-averages)
+
+7. [Finding minimum and maximum values](#7-finding-minimum-and-maximum-values)
+
+8. [Searching](#8-searching)
+
+9. [Boolean flags](#9-boolean-flags)
+
+10. [Filtering](#10-filtering)
+
+11. [Transforming values](#11-transforming-values)
+
+12. [Partitioning](#12-partitioning)
+
+13. [Combining loop patterns](#13-combining-loop-patterns)
+
+14. [Recognizing and selecting loop patterns](#14-recognizing-and-selecting-loop-patterns)
+
+15. [Interactive loop pattern practice (static equivalent)](#15-interactive-loop-pattern-practice-static-equivalent)
+
+16. [Mastering variable placement](#16-mastering-variable-placement)
+
+17. [Applying patterns to different plain loops](#17-applying-patterns-to-different-plain-loops)
+
+18. [Common mistakes](#18-common-mistakes)
+
+19. [Master reference sheet](#19-master-reference-sheet)
+
+## 1. Repeating operations
+
+Repeat an action a fixed number of times or once for each item.
+
+### Example 1.1 â€” Payment reminders
+
+**Problem:** Payment reminders. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+for (let i = 0; i < 3; i++) {
+  console.log("Payment reminder");
+}
+```
+
+**Output:**
+
+```text
+Payment reminder
+Payment reminder
+Payment reminder
+```
+
+**Detailed code explanation and expression decomposition:**
+
+i starts at zero; i < 3 allows three iterations; i++ advances the counter.
+
+- `i = 0` initializes the loop variable; `i < 3` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | i |
+
+| --- | --- |
+
+| 1 | `0` |
+
+| 2 | `1` |
+
+| 3 | `2` |
+
+The final state is shown in the output above.
+
+### Example 1.2 â€” Processing orders
+
+**Problem:** Processing orders. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const orders = ["ORD101", "ORD102", "ORD103"];
+for (let i = 0; i < orders.length; i++) {
+  console.log(orders[i]);
+}
+```
+
+**Output:**
+
+```text
+ORD101
+ORD102
+ORD103
+```
+
+**Detailed code explanation and expression decomposition:**
+
+orders.length is the number of orders; orders[i] accesses the current order.
+
+- `i = 0` initializes the loop variable; `i < orders.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | orders | i |
+
+| --- | --- | --- |
+
+| 1 | `["ORD101","ORD102","ORD103"]` | `0` |
+
+| 2 | `["ORD101","ORD102","ORD103"]` | `1` |
+
+| 3 | `["ORD101","ORD102","ORD103"]` | `2` |
+
+The final state is shown in the output above.
+
+### Example 1.3 â€” Warehouse shelves
+
+**Problem:** Warehouse shelves. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+for (let aisle = 1; aisle <= 3; aisle++) {
+  for (let shelf = 1; shelf <= 2; shelf++) {
+    console.log(aisle, shelf);
+  }
+}
+```
+
+**Output:**
+
+```text
+1 1
+1 2
+2 1
+2 2
+3 1
+3 2
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The inner loop restarts for each aisle. Three aisles multiplied by two shelves gives six operations.
+
+- `aisle = 1` initializes the loop variable; `aisle <= 3` is checked before each iteration; `aisle++` advances it after the body.
+
+- `shelf = 1` initializes the loop variable; `shelf <= 2` is checked before each iteration; `shelf++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | aisle | shelf |
+
+| --- | --- | --- |
+
+| 1 | `1` | â€” |
+
+| 2 | â€” | `1` |
+
+| 3 | â€” | `2` |
+
+| 4 | `2` | â€” |
+
+| 5 | â€” | `1` |
+
+| 6 | â€” | `2` |
+
+| 7 | `3` | â€” |
+
+| 8 | â€” | `1` |
+
+| 9 | â€” | `2` |
+
+The final state is shown in the output above.
+
+---
+
+## 2. Generating sequences
+
+Generate values using a predictable rule.
+
+### Example 2.1 â€” Invoice numbers
+
+**Problem:** Invoice numbers. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+for (let i = 1001; i <= 1005; i++) {
+  console.log(i);
+}
+```
+
+**Output:**
+
+```text
+1001
+1002
+1003
+1004
+1005
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The counter itself is the invoice number. The inclusive upper bound includes 1005.
+
+- `i = 1001` initializes the loop variable; `i <= 1005` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | i |
+
+| --- | --- |
+
+| 1 | `1001` |
+
+| 2 | `1002` |
+
+| 3 | `1003` |
+
+| 4 | `1004` |
+
+| 5 | `1005` |
+
+The final state is shown in the output above.
+
+### Example 2.2 â€” Appointment times
+
+**Problem:** Appointment times. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+for (let minutes = 0; minutes <= 120; minutes += 30) {
+  const hour = 9 + Math.floor(minutes / 60);
+  const minute = minutes % 60;
+  console.log(`${hour}:${minute === 0 ? "00" : minute}`);
+}
+```
+
+**Output:**
+
+```text
+9:00
+9:30
+10:00
+10:30
+11:00
+```
+
+**Detailed code explanation and expression decomposition:**
+
+minutes / 60 converts elapsed minutes to hours; Math.floor removes the fractional part. The remainder gives minutes within the hour. The ternary formats zero as 00.
+
+- `minutes = 0` initializes the loop variable; `minutes <= 120` is checked before each iteration; `minutes += 30` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | minutes |
+
+| --- | --- |
+
+| 1 | `0` |
+
+| 2 | `30` |
+
+| 3 | `60` |
+
+| 4 | `90` |
+
+| 5 | `120` |
+
+The final state is shown in the output above.
+
+### Example 2.3 â€” Employee rotation
+
+**Problem:** Employee rotation. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const employees = ["John", "Mary", "Peter"];
+for (let i = 0; i < 7; i++) {
+  const position = i % employees.length;
+  console.log(employees[position]);
+}
+```
+
+**Output:**
+
+```text
+John
+Mary
+Peter
+John
+Mary
+Peter
+John
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The remainder of i divided by 3 cycles through 0, 1, 2. employees[position] retrieves the corresponding employee.
+
+- `i = 0` initializes the loop variable; `i < 7` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | employees | i |
+
+| --- | --- | --- |
+
+| 1 | `["John","Mary","Peter"]` | `0` |
+
+| 2 | `["John","Mary","Peter"]` | `1` |
+
+| 3 | `["John","Mary","Peter"]` | `2` |
+
+| 4 | `["John","Mary","Peter"]` | `3` |
+
+| 5 | `["John","Mary","Peter"]` | `4` |
+
+| 6 | `["John","Mary","Peter"]` | `5` |
+
+| 7 | `["John","Mary","Peter"]` | `6` |
+
+The final state is shown in the output above.
+
+---
+
+## 3. Collecting values in arrays
+
+Keep generated or extracted values for later use. Declare the result outside the loop.
+
+### Example 3.1 â€” Ticket numbers
+
+**Problem:** Ticket numbers. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const tickets = [];
+for (let i = 1; i <= 5; i++) {
+  tickets[tickets.length] = i;
+}
+console.log(tickets);
+```
+
+**Output:**
+
+```text
+[ 1, 2, 3, 4, 5 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+tickets.length is the next free index. Assignment adds a value without push().
+
+- `i = 1` initializes the loop variable; `i <= 5` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | tickets | i |
+
+| --- | --- | --- |
+
+| 1 | `[]` | `1` |
+
+| 2 | `[1]` | `2` |
+
+| 3 | `[1,2]` | `3` |
+
+| 4 | `[1,2,3]` | `4` |
+
+| 5 | `[1,2,3,4]` | `5` |
+
+The final state is shown in the output above.
+
+### Example 3.2 â€” Extracting prices
+
+**Problem:** Extracting prices. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const products = [{name:"Bread",price:60},{name:"Milk",price:80},{name:"Rice",price:150}];
+const prices = [];
+for (let i = 0; i < products.length; i++) {
+  prices[prices.length] = products[i].price;
+}
+console.log(prices);
+```
+
+**Output:**
+
+```text
+[ 60, 80, 150 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+products[i] selects an object; .price extracts its price; prices.length selects the insertion index.
+
+- `i = 0` initializes the loop variable; `i < products.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | products | prices | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"name":"Bread","price":60},{"name":"Milk","price":80},{"name":"Rice","price":150}]` | `[]` | `0` |
+
+| 2 | `[{"name":"Bread","price":60},{"name":"Milk","price":80},{"name":"Rice","price":150}]` | `[60]` | `1` |
+
+| 3 | `[{"name":"Bread","price":60},{"name":"Milk","price":80},{"name":"Rice","price":150}]` | `[60,80]` | `2` |
+
+The final state is shown in the output above.
+
+### Example 3.3 â€” Flattening transactions
+
+**Problem:** Flattening transactions. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const days = [[100,200],[300],[150,250]];
+const transactions = [];
+for (let i = 0; i < days.length; i++) {
+  for (let j = 0; j < days[i].length; j++) {
+    transactions[transactions.length] = days[i][j];
+  }
+}
+console.log(transactions);
+```
+
+**Output:**
+
+```text
+[ 100, 200, 300, 150, 250 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+days[i] selects a day; days[i][j] selects a transaction within that day. The result persists across both loops.
+
+- `i = 0` initializes the loop variable; `i < days.length` is checked before each iteration; `i++` advances it after the body.
+
+- `j = 0` initializes the loop variable; `j < days[i].length` is checked before each iteration; `j++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | days | transactions | i | j |
+
+| --- | --- | --- | --- | --- |
+
+| 1 | `[[100,200],[300],[150,250]]` | `[]` | `0` | â€” |
+
+| 2 | `[[100,200],[300],[150,250]]` | `[]` | â€” | `0` |
+
+| 3 | `[[100,200],[300],[150,250]]` | `[100]` | â€” | `1` |
+
+| 4 | `[[100,200],[300],[150,250]]` | `[100,200]` | `1` | â€” |
+
+| 5 | `[[100,200],[300],[150,250]]` | `[100,200]` | â€” | `0` |
+
+| 6 | `[[100,200],[300],[150,250]]` | `[100,200,300]` | `2` | â€” |
+
+| 7 | `[[100,200],[300],[150,250]]` | `[100,200,300]` | â€” | `0` |
+
+| 8 | `[[100,200],[300],[150,250]]` | `[100,200,300,150]` | â€” | `1` |
+
+The final state is shown in the output above.
+
+---
+
+## 4. Counting
+
+Count how many items satisfy a condition. Initialize a counter to zero.
+
+### Example 4.1 â€” Completed orders
+
+**Problem:** Completed orders. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const statuses = ["completed","pending","completed","completed"];
+let count = 0;
+for (let i = 0; i < statuses.length; i++) {
+  if (statuses[i] === "completed") count++;
+}
+console.log(count);
+```
+
+**Output:**
+
+```text
+3
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Strict equality tests the status. count++ adds one only when the condition is true.
+
+- `i = 0` initializes the loop variable; `i < statuses.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | statuses | count | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `["completed","pending","completed","completed"]` | `0` | `0` |
+
+| 2 | `["completed","pending","completed","completed"]` | `1` | `1` |
+
+| 3 | `["completed","pending","completed","completed"]` | `1` | `2` |
+
+| 4 | `["completed","pending","completed","completed"]` | `2` | `3` |
+
+The final state is shown in the output above.
+
+### Example 4.2 â€” Marks in a range
+
+**Problem:** Marks in a range. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const marks = [45,65,80,72,50,90];
+let count = 0;
+for (let i = 0; i < marks.length; i++) {
+  if (marks[i] >= 50 && marks[i] < 80) count++;
+}
+console.log(count);
+```
+
+**Output:**
+
+```text
+3
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Both comparisons must be true. 50 is included and 80 is excluded.
+
+- `i = 0` initializes the loop variable; `i < marks.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | marks | count | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[45,65,80,72,50,90]` | `0` | `0` |
+
+| 2 | `[45,65,80,72,50,90]` | `0` | `1` |
+
+| 3 | `[45,65,80,72,50,90]` | `1` | `2` |
+
+| 4 | `[45,65,80,72,50,90]` | `1` | `3` |
+
+| 5 | `[45,65,80,72,50,90]` | `2` | `4` |
+
+| 6 | `[45,65,80,72,50,90]` | `3` | `5` |
+
+The final state is shown in the output above.
+
+### Example 4.3 â€” Stock categories
+
+**Problem:** Stock categories. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const stock = [0,5,20,0,8,15];
+let empty = 0, low = 0, sufficient = 0;
+for (let i = 0; i < stock.length; i++) {
+  if (stock[i] === 0) empty++;
+  else if (stock[i] < 10) low++;
+  else sufficient++;
+}
+console.log(empty, low, sufficient);
+```
+
+**Output:**
+
+```text
+2 2 2
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The if/else chain assigns each quantity to exactly one category.
+
+- `i = 0` initializes the loop variable; `i < stock.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | stock | empty | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[0,5,20,0,8,15]` | `0` | `0` |
+
+| 2 | `[0,5,20,0,8,15]` | `1` | `1` |
+
+| 3 | `[0,5,20,0,8,15]` | `1` | `2` |
+
+| 4 | `[0,5,20,0,8,15]` | `1` | `3` |
+
+| 5 | `[0,5,20,0,8,15]` | `2` | `4` |
+
+| 6 | `[0,5,20,0,8,15]` | `2` | `5` |
+
+The final state is shown in the output above.
+
+---
+
+## 5. Accumulation
+
+Combine values into a running total, rather than adding one per match.
+
+### Example 5.1 â€” Daily sales
+
+**Problem:** Daily sales. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const sales = [100,250,150,300];
+let total = 0;
+for (let i = 0; i < sales.length; i++) {
+  total += sales[i];
+}
+console.log(total);
+```
+
+**Output:**
+
+```text
+800
+```
+
+**Detailed code explanation and expression decomposition:**
+
+total += sales[i] means total = total + sales[i]. The total must survive each iteration.
+
+- `i = 0` initializes the loop variable; `i < sales.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | sales | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[100,250,150,300]` | `0` | `0` |
+
+| 2 | `[100,250,150,300]` | `100` | `1` |
+
+| 3 | `[100,250,150,300]` | `350` | `2` |
+
+| 4 | `[100,250,150,300]` | `500` | `3` |
+
+The final state is shown in the output above.
+
+### Example 5.2 â€” Shopping cart
+
+**Problem:** Shopping cart. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const cart = [{price:50,quantity:2},{price:120,quantity:3},{price:80,quantity:1}];
+let total = 0;
+for (let i = 0; i < cart.length; i++) {
+  const subtotal = cart[i].price * cart[i].quantity;
+  total += subtotal;
+}
+console.log(total);
+```
+
+**Output:**
+
+```text
+540
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Multiply unit price by quantity first. Add the temporary subtotal to the persistent total.
+
+- `i = 0` initializes the loop variable; `i < cart.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | cart | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"price":50,"quantity":2},{"price":120,"quantity":3},{"price":80,"quantity":1}]` | `0` | `0` |
+
+| 2 | `[{"price":50,"quantity":2},{"price":120,"quantity":3},{"price":80,"quantity":1}]` | `100` | `1` |
+
+| 3 | `[{"price":50,"quantity":2},{"price":120,"quantity":3},{"price":80,"quantity":1}]` | `460` | `2` |
+
+The final state is shown in the output above.
+
+### Example 5.3 â€” Running balance
+
+**Problem:** Running balance. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const transactions = [500,-200,300,-150];
+let balance = 1000;
+for (let i = 0; i < transactions.length; i++) {
+  balance += transactions[i];
+  console.log(balance);
+}
+```
+
+**Output:**
+
+```text
+1500
+1300
+1600
+1450
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Negative transactions subtract from the balance. Logging after the update shows the new balance, in either a for or while loop.
+
+- `i = 0` initializes the loop variable; `i < transactions.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | transactions | balance | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[500,-200,300,-150]` | `1000` | `0` |
+
+| 2 | `[500,-200,300,-150]` | `1500` | `1` |
+
+| 3 | `[500,-200,300,-150]` | `1300` | `2` |
+
+| 4 | `[500,-200,300,-150]` | `1600` | `3` |
+
+The final state is shown in the output above.
+
+---
+
+## 6. Calculating averages
+
+Accumulate a numerator and determine the correct denominator.
+
+### Example 6.1 â€” Average marks
+
+**Problem:** Average marks. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const marks = [60,80,70,90];
+let total = 0;
+for (let i = 0; i < marks.length; i++) total += marks[i];
+const average = marks.length === 0 ? null : total / marks.length;
+console.log(average);
+```
+
+**Output:**
+
+```text
+75
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Divide the sum by the number of marks after the loop. The ternary avoids division by zero.
+
+- `i = 0` initializes the loop variable; `i < marks.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | marks | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[60,80,70,90]` | `0` | `0` |
+
+| 2 | `[60,80,70,90]` | `60` | `1` |
+
+| 3 | `[60,80,70,90]` | `140` | `2` |
+
+| 4 | `[60,80,70,90]` | `210` | `3` |
+
+The final state is shown in the output above.
+
+### Example 6.2 â€” Valid ratings
+
+**Problem:** Valid ratings. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const ratings = [5,0,4,3,8,4];
+let total = 0, count = 0;
+for (let i = 0; i < ratings.length; i++) {
+  if (ratings[i] >= 1 && ratings[i] <= 5) {
+    total += ratings[i];
+    count++;
+  }
+}
+console.log(count === 0 ? null : total / count);
+```
+
+**Output:**
+
+```text
+4
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Only valid ratings contribute to both numerator and denominator.
+
+- `i = 0` initializes the loop variable; `i < ratings.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | ratings | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[5,0,4,3,8,4]` | `0` | `0` |
+
+| 2 | `[5,0,4,3,8,4]` | `5` | `1` |
+
+| 3 | `[5,0,4,3,8,4]` | `5` | `2` |
+
+| 4 | `[5,0,4,3,8,4]` | `9` | `3` |
+
+| 5 | `[5,0,4,3,8,4]` | `12` | `4` |
+
+| 6 | `[5,0,4,3,8,4]` | `12` | `5` |
+
+The final state is shown in the output above.
+
+### Example 6.3 â€” Weighted purchase price
+
+**Problem:** Weighted purchase price. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const purchases = [{price:100,quantity:2},{price:150,quantity:3},{price:200,quantity:5}];
+let total = 0, quantity = 0;
+for (let i = 0; i < purchases.length; i++) {
+  total += purchases[i].price * purchases[i].quantity;
+  quantity += purchases[i].quantity;
+}
+console.log(quantity === 0 ? null : total / quantity);
+```
+
+**Output:**
+
+```text
+165
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The denominator is total units, not the number of purchase records.
+
+- `i = 0` initializes the loop variable; `i < purchases.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | purchases | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"price":100,"quantity":2},{"price":150,"quantity":3},{"price":200,"quantity":5}]` | `0` | `0` |
+
+| 2 | `[{"price":100,"quantity":2},{"price":150,"quantity":3},{"price":200,"quantity":5}]` | `200` | `1` |
+
+| 3 | `[{"price":100,"quantity":2},{"price":150,"quantity":3},{"price":200,"quantity":5}]` | `650` | `2` |
+
+The final state is shown in the output above.
+
+---
+
+## 7. Finding minimum and maximum values
+
+Keep the best value encountered so far. For nonempty arrays, initialize from the first item.
+
+### Example 7.1 â€” Cheapest price
+
+**Problem:** Cheapest price. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const prices = [450,200,350,150,300];
+let min = prices[0];
+for (let i = 1; i < prices.length; i++) {
+  if (prices[i] < min) min = prices[i];
+}
+console.log(min);
+```
+
+**Output:**
+
+```text
+150
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Start at index 1 because index 0 is already the initial minimum.
+
+- `i = 1` initializes the loop variable; `i < prices.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | prices | min | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[450,200,350,150,300]` | `450` | `1` |
+
+| 2 | `[450,200,350,150,300]` | `200` | `2` |
+
+| 3 | `[450,200,350,150,300]` | `200` | `3` |
+
+| 4 | `[450,200,350,150,300]` | `150` | `4` |
+
+The final state is shown in the output above.
+
+### Example 7.2 â€” Temperature extremes
+
+**Problem:** Temperature extremes. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const temperatures = [-8,-3,-12,-1,-6];
+let min = temperatures[0], max = temperatures[0];
+for (let i = 1; i < temperatures.length; i++) {
+  if (temperatures[i] < min) min = temperatures[i];
+  if (temperatures[i] > max) max = temperatures[i];
+}
+console.log(min,max);
+```
+
+**Output:**
+
+```text
+-12 -1
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Two independent comparisons maintain both extremes. Starting max at zero would be incorrect for all-negative data.
+
+- `i = 1` initializes the loop variable; `i < temperatures.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | temperatures | min | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[-8,-3,-12,-1,-6]` | `-8` | `1` |
+
+| 2 | `[-8,-3,-12,-1,-6]` | `-8` | `2` |
+
+| 3 | `[-8,-3,-12,-1,-6]` | `-12` | `3` |
+
+| 4 | `[-8,-3,-12,-1,-6]` | `-12` | `4` |
+
+The final state is shown in the output above.
+
+### Example 7.3 â€” Best employee
+
+**Problem:** Best employee. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const employees = [{name:"John",sales:500},{name:"Mary",sales:900},{name:"Peter",sales:700}];
+let best = employees[0];
+for (let i = 1; i < employees.length; i++) {
+  if (employees[i].sales > best.sales) best = employees[i];
+}
+console.log(best);
+```
+
+**Output:**
+
+```text
+{ name: 'Mary', sales: 900 }
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Compare the sales property but retain the entire employee object. Strict > preserves the first employee in a tie.
+
+- `i = 1` initializes the loop variable; `i < employees.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | employees | best | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"name":"John","sales":500},{"name":"Mary","sales":900},{"name":"Peter","sales":700}]` | `{"name":"John","sales":500}` | `1` |
+
+| 2 | `[{"name":"John","sales":500},{"name":"Mary","sales":900},{"name":"Peter","sales":700}]` | `{"name":"Mary","sales":900}` | `2` |
+
+The final state is shown in the output above.
+
+For empty arrays, handle the absence of a minimum or maximum explicitly, for example by returning null.
+
+---
+
+## 8. Searching
+
+Locate a target and optionally stop once found.
+
+### Example 8.1 â€” Find an index
+
+**Problem:** Find an index. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const codes = [101,105,103,108];
+let foundIndex = -1;
+for (let i = 0; i < codes.length; i++) {
+  if (codes[i] === 103) {
+    foundIndex = i;
+    break;
+  }
+}
+console.log(foundIndex);
+```
+
+**Output:**
+
+```text
+2
+```
+
+**Detailed code explanation and expression decomposition:**
+
+-1 cannot be a normal array index, so it signals not found. break exits the loop immediately.
+
+- `i = 0` initializes the loop variable; `i < codes.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | codes | foundIndex | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[101,105,103,108]` | `-1` | `0` |
+
+| 2 | `[101,105,103,108]` | `-1` | `1` |
+
+| 3 | `[101,105,103,108]` | `-1` | `2` |
+
+The final state is shown in the output above.
+
+### Example 8.2 â€” Find a customer
+
+**Problem:** Find a customer. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const customers = [{id:201,name:"John"},{id:202,name:"Mary"},{id:203,name:"Peter"}];
+let found = null;
+for (let i = 0; i < customers.length; i++) {
+  if (customers[i].id === 202) {
+    found = customers[i];
+    break;
+  }
+}
+console.log(found);
+```
+
+**Output:**
+
+```text
+{ id: 202, name: 'Mary' }
+```
+
+**Detailed code explanation and expression decomposition:**
+
+null means no object found yet. Compare the ID but save the object.
+
+- `i = 0` initializes the loop variable; `i < customers.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | customers | found | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"id":201,"name":"John"},{"id":202,"name":"Mary"},{"id":203,"name":"Peter"}]` | `null` | `0` |
+
+| 2 | `[{"id":201,"name":"John"},{"id":202,"name":"Mary"},{"id":203,"name":"Peter"}]` | `null` | `1` |
+
+The final state is shown in the output above.
+
+### Example 8.3 â€” Find warehouse location
+
+**Problem:** Find warehouse location. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const warehouse = [["A101","A102"],["B101","B102"],["C101","C102"]];
+let row = -1, column = -1;
+for (let i = 0; i < warehouse.length; i++) {
+  for (let j = 0; j < warehouse[i].length; j++) {
+    if (warehouse[i][j] === "B102") {
+      row = i; column = j; break;
+    }
+  }
+  if (row !== -1) break;
+}
+console.log(row,column);
+```
+
+**Output:**
+
+```text
+1 1
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The first break exits the inner loop. The second exits the outer loop after a match.
+
+- `i = 0` initializes the loop variable; `i < warehouse.length` is checked before each iteration; `i++` advances it after the body.
+
+- `j = 0` initializes the loop variable; `j < warehouse[i].length` is checked before each iteration; `j++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | warehouse | row | i | j |
+
+| --- | --- | --- | --- | --- |
+
+| 1 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | `0` | â€” |
+
+| 2 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | â€” | `0` |
+
+| 3 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | â€” | `1` |
+
+| 4 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | `1` | â€” |
+
+| 5 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | â€” | `0` |
+
+| 6 | `[["A101","A102"],["B101","B102"],["C101","C102"]]` | `-1` | â€” | `1` |
+
+The final state is shown in the output above.
+
+---
+
+## 9. Boolean flags
+
+Store whether a condition has been met. Any starts false; all starts true.
+
+### Example 9.1 â€” Any overdue payment
+
+**Problem:** Any overdue payment. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const payments = ["paid","paid","overdue","paid"];
+let hasOverdue = false;
+for (let i = 0; i < payments.length; i++) {
+  if (payments[i] === "overdue") { hasOverdue = true; break; }
+}
+console.log(hasOverdue);
+```
+
+**Output:**
+
+```text
+true
+```
+
+**Detailed code explanation and expression decomposition:**
+
+One matching payment is sufficient to establish true.
+
+- `i = 0` initializes the loop variable; `i < payments.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | payments | hasOverdue | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `["paid","paid","overdue","paid"]` | `false` | `0` |
+
+| 2 | `["paid","paid","overdue","paid"]` | `false` | `1` |
+
+| 3 | `["paid","paid","overdue","paid"]` | `false` | `2` |
+
+The final state is shown in the output above.
+
+### Example 9.2 â€” All items available
+
+**Problem:** All items available. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const quantities = [10,5,0,12];
+let allAvailable = true;
+for (let i = 0; i < quantities.length; i++) {
+  if (quantities[i] <= 0) { allAvailable = false; break; }
+}
+console.log(allAvailable);
+```
+
+**Output:**
+
+```text
+false
+```
+
+**Detailed code explanation and expression decomposition:**
+
+One unavailable item disproves the all condition. An empty array leaves the flag true.
+
+- `i = 0` initializes the loop variable; `i < quantities.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | quantities | allAvailable | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[10,5,0,12]` | `true` | `0` |
+
+| 2 | `[10,5,0,12]` | `true` | `1` |
+
+| 3 | `[10,5,0,12]` | `true` | `2` |
+
+The final state is shown in the output above.
+
+### Example 9.3 â€” Password character checks
+
+**Problem:** Password character checks. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const password = "shopA7";
+let hasDigit = false, hasUppercase = false;
+for (let i = 0; i < password.length; i++) {
+  const ch = password[i];
+  if (ch >= "0" && ch <= "9") hasDigit = true;
+  if (ch >= "A" && ch <= "Z") hasUppercase = true;
+}
+console.log(hasDigit && hasUppercase);
+```
+
+**Output:**
+
+```text
+true
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The comparisons check ASCII character ranges. Both flags must be true. This is not a complete password security policy.
+
+- `i = 0` initializes the loop variable; `i < password.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | password | hasDigit | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `"shopA7"` | `false` | `0` |
+
+| 2 | `"shopA7"` | `false` | `1` |
+
+| 3 | `"shopA7"` | `false` | `2` |
+
+| 4 | `"shopA7"` | `false` | `3` |
+
+| 5 | `"shopA7"` | `false` | `4` |
+
+| 6 | `"shopA7"` | `false` | `5` |
+
+The final state is shown in the output above.
+
+---
+
+## 10. Filtering
+
+Collect only items that satisfy a condition.
+
+### Example 10.1 â€” Affordable prices
+
+**Problem:** Affordable prices. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const prices = [100,350,200,450,150];
+const affordable = [];
+for (let i = 0; i < prices.length; i++) {
+  if (prices[i] <= 200) affordable[affordable.length] = prices[i];
+}
+console.log(affordable);
+```
+
+**Output:**
+
+```text
+[ 100, 200, 150 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The condition selects values; the result length provides a consecutive insertion index.
+
+- `i = 0` initializes the loop variable; `i < prices.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | prices | affordable | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[100,350,200,450,150]` | `[]` | `0` |
+
+| 2 | `[100,350,200,450,150]` | `[100]` | `1` |
+
+| 3 | `[100,350,200,450,150]` | `[100]` | `2` |
+
+| 4 | `[100,350,200,450,150]` | `[100,200]` | `3` |
+
+| 5 | `[100,350,200,450,150]` | `[100,200]` | `4` |
+
+The final state is shown in the output above.
+
+### Example 10.2 â€” Eligible applicants
+
+**Problem:** Eligible applicants. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const applicants = [{name:"John",years:3,qualified:true},{name:"Mary",years:1,qualified:true},{name:"Peter",years:5,qualified:false},{name:"Jane",years:2,qualified:true}];
+const eligible = [];
+for (let i = 0; i < applicants.length; i++) {
+  if (applicants[i].years >= 2 && applicants[i].qualified) eligible[eligible.length] = applicants[i];
+}
+console.log(eligible);
+```
+
+**Output:**
+
+```text
+[
+  { name: 'John', years: 3, qualified: true },
+  { name: 'Jane', years: 2, qualified: true }
+]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Both experience and qualification are required. The original object is collected.
+
+- `i = 0` initializes the loop variable; `i < applicants.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | applicants | eligible | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"name":"John","years":3,"qualified":true},{"name":"Mary","years":1,"qualified":true},{"name":"Peter","years":5,"qualified":false},{"name":"Jane","years":2,"qualified":true}]` | `[]` | `0` |
+
+| 2 | `[{"name":"John","years":3,"qualified":true},{"name":"Mary","years":1,"qualified":true},{"name":"Peter","years":5,"qualified":false},{"name":"Jane","years":2,"qualified":true}]` | `[{"name":"John","years":3,"qualified":true}]` | `1` |
+
+| 3 | `[{"name":"John","years":3,"qualified":true},{"name":"Mary","years":1,"qualified":true},{"name":"Peter","years":5,"qualified":false},{"name":"Jane","years":2,"qualified":true}]` | `[{"name":"John","years":3,"qualified":true}]` | `2` |
+
+| 4 | `[{"name":"John","years":3,"qualified":true},{"name":"Mary","years":1,"qualified":true},{"name":"Peter","years":5,"qualified":false},{"name":"Jane","years":2,"qualified":true}]` | `[{"name":"John","years":3,"qualified":true}]` | `3` |
+
+The final state is shown in the output above.
+
+### Example 10.3 â€” Remove duplicate IDs
+
+**Problem:** Remove duplicate IDs. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const ids = [101,102,101,103,102];
+const unique = [];
+for (let i = 0; i < ids.length; i++) {
+  let exists = false;
+  for (let j = 0; j < unique.length; j++) {
+    if (unique[j] === ids[i]) { exists = true; break; }
+  }
+  if (!exists) unique[unique.length] = ids[i];
+}
+console.log(unique);
+```
+
+**Output:**
+
+```text
+[ 101, 102, 103 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Reset exists inside the outer loop for each candidate. !exists means the ID has not been found in the result.
+
+- `i = 0` initializes the loop variable; `i < ids.length` is checked before each iteration; `i++` advances it after the body.
+
+- `j = 0` initializes the loop variable; `j < unique.length` is checked before each iteration; `j++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | ids | unique | i | j |
+
+| --- | --- | --- | --- | --- |
+
+| 1 | `[101,102,101,103,102]` | `[]` | `0` | â€” |
+
+| 2 | `[101,102,101,103,102]` | `[101]` | `1` | â€” |
+
+| 3 | `[101,102,101,103,102]` | `[101]` | â€” | `0` |
+
+| 4 | `[101,102,101,103,102]` | `[101,102]` | `2` | â€” |
+
+| 5 | `[101,102,101,103,102]` | `[101,102]` | â€” | `0` |
+
+| 6 | `[101,102,101,103,102]` | `[101,102]` | `3` | â€” |
+
+| 7 | `[101,102,101,103,102]` | `[101,102]` | â€” | `0` |
+
+| 8 | `[101,102,101,103,102]` | `[101,102]` | â€” | `1` |
+
+| 9 | `[101,102,101,103,102]` | `[101,102,103]` | `4` | â€” |
+
+| 10 | `[101,102,101,103,102]` | `[101,102,103]` | â€” | `0` |
+
+| 11 | `[101,102,101,103,102]` | `[101,102,103]` | â€” | `1` |
+
+The final state is shown in the output above.
+
+---
+
+## 11. Transforming values
+
+Produce a new value for each input.
+
+### Example 11.1 â€” Dollars to cents
+
+**Problem:** Dollars to cents. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const dollars = [2,5,10];
+const cents = [];
+for (let i = 0; i < dollars.length; i++) cents[cents.length] = dollars[i] * 100;
+console.log(cents);
+```
+
+**Output:**
+
+```text
+[ 200, 500, 1000 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Multiply each dollar value by 100 and append the transformed value.
+
+- `i = 0` initializes the loop variable; `i < dollars.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | dollars | cents | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[2,5,10]` | `[]` | `0` |
+
+| 2 | `[2,5,10]` | `[200]` | `1` |
+
+| 3 | `[2,5,10]` | `[200,500]` | `2` |
+
+The final state is shown in the output above.
+
+### Example 11.2 â€” Discounted prices
+
+**Problem:** Discounted prices. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const prices = [100,250,500];
+const discounted = [];
+for (let i = 0; i < prices.length; i++) discounted[discounted.length] = prices[i] * 0.9;
+console.log(discounted);
+```
+
+**Output:**
+
+```text
+[ 90, 225, 450 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+0.9 represents the 90% remaining after a 10% discount.
+
+- `i = 0` initializes the loop variable; `i < prices.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | prices | discounted | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[100,250,500]` | `[]` | `0` |
+
+| 2 | `[100,250,500]` | `[90]` | `1` |
+
+| 3 | `[100,250,500]` | `[90,225]` | `2` |
+
+The final state is shown in the output above.
+
+### Example 11.3 â€” Invoice objects
+
+**Problem:** Invoice objects. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const cart = [{product:"Bread",price:60,quantity:2},{product:"Milk",price:80,quantity:3},{product:"Rice",price:150,quantity:1}];
+const invoice = [];
+for (let i = 0; i < cart.length; i++) {
+  invoice[invoice.length] = {product:cart[i].product,total:cart[i].price * cart[i].quantity};
+}
+console.log(invoice);
+```
+
+**Output:**
+
+```text
+[
+  { product: 'Bread', total: 120 },
+  { product: 'Milk', total: 240 },
+  { product: 'Rice', total: 150 }
+]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Create a new object containing the product name and computed line total.
+
+- `i = 0` initializes the loop variable; `i < cart.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | cart | invoice | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"product":"Bread","price":60,"quantity":2},{"product":"Milk","price":80,"quantity":3},{"product":"Rice","price":150,"quantity":1}]` | `[]` | `0` |
+
+| 2 | `[{"product":"Bread","price":60,"quantity":2},{"product":"Milk","price":80,"quantity":3},{"product":"Rice","price":150,"quantity":1}]` | `[{"product":"Bread","total":120}]` | `1` |
+
+| 3 | `[{"product":"Bread","price":60,"quantity":2},{"product":"Milk","price":80,"quantity":3},{"product":"Rice","price":150,"quantity":1}]` | `[{"product":"Bread","total":120},{"product":"Milk","total":240}]` | `2` |
+
+The final state is shown in the output above.
+
+**In-place transformation:**
+
+```javascript
+const values = [1, 2, 3];
+for (let i = 0; i < values.length; i++) {
+  values[i] *= 2;
+}
+console.log(values); // [2, 4, 6]
+```
+
+---
+
+## 12. Partitioning
+
+Separate items into multiple collections according to conditions.
+
+### Example 12.1 â€” Pass and fail
+
+**Problem:** Pass and fail. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const marks = [45,70,30,85,50];
+const passed = [], failed = [];
+for (let i = 0; i < marks.length; i++) {
+  if (marks[i] >= 50) passed[passed.length] = marks[i];
+  else failed[failed.length] = marks[i];
+}
+console.log(passed,failed);
+```
+
+**Output:**
+
+```text
+[ 70, 85, 50 ] [ 45, 30 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Each mark goes into exactly one result array.
+
+- `i = 0` initializes the loop variable; `i < marks.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | marks | passed | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[45,70,30,85,50]` | `[]` | `0` |
+
+| 2 | `[45,70,30,85,50]` | `[]` | `1` |
+
+| 3 | `[45,70,30,85,50]` | `[70]` | `2` |
+
+| 4 | `[45,70,30,85,50]` | `[70]` | `3` |
+
+| 5 | `[45,70,30,85,50]` | `[70,85]` | `4` |
+
+The final state is shown in the output above.
+
+### Example 12.2 â€” Transaction categories
+
+**Problem:** Transaction categories. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const transactions = [500,-200,0,300,-100];
+const positive = [], negative = [], zero = [];
+for (let i = 0; i < transactions.length; i++) {
+  if (transactions[i] > 0) positive[positive.length] = transactions[i];
+  else if (transactions[i] < 0) negative[negative.length] = transactions[i];
+  else zero[zero.length] = transactions[i];
+}
+console.log(positive,negative,zero);
+```
+
+**Output:**
+
+```text
+[ 500, 300 ] [ -200, -100 ] [ 0 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The sign determines which of three arrays receives the transaction.
+
+- `i = 0` initializes the loop variable; `i < transactions.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | transactions | positive | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[500,-200,0,300,-100]` | `[]` | `0` |
+
+| 2 | `[500,-200,0,300,-100]` | `[500]` | `1` |
+
+| 3 | `[500,-200,0,300,-100]` | `[500]` | `2` |
+
+| 4 | `[500,-200,0,300,-100]` | `[500]` | `3` |
+
+| 5 | `[500,-200,0,300,-100]` | `[500,300]` | `4` |
+
+The final state is shown in the output above.
+
+### Example 12.3 â€” Dynamic order grouping
+
+**Problem:** Dynamic order grouping. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const orders = [{id:1,status:"pending"},{id:2,status:"shipped"},{id:3,status:"pending"},{id:4,status:"delivered"}];
+const groups = Object.create(null);
+for (let i = 0; i < orders.length; i++) {
+  const status = orders[i].status;
+  if (!groups[status]) groups[status] = [];
+  const group = groups[status];
+  group[group.length] = orders[i];
+}
+console.log(groups);
+```
+
+**Output:**
+
+```text
+[Object: null prototype] {
+  pending: [ { id: 1, status: 'pending' }, { id: 3, status: 'pending' } ],
+  shipped: [ { id: 2, status: 'shipped' } ],
+  delivered: [ { id: 4, status: 'delivered' } ]
+}
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Bracket notation uses the status as a dynamic key. Create an array only when the group is absent. group references the same array stored in groups.
+
+- `i = 0` initializes the loop variable; `i < orders.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | orders | groups | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[{"id":1,"status":"pending"},{"id":2,"status":"shipped"},{"id":3,"status":"pending"},{"id":4,"status":"delivered"}]` | `{}` | `0` |
+
+| 2 | `[{"id":1,"status":"pending"},{"id":2,"status":"shipped"},{"id":3,"status":"pending"},{"id":4,"status":"delivered"}]` | `{"pending":[{"id":1,"status":"pending"}]}` | `1` |
+
+| 3 | `[{"id":1,"status":"pending"},{"id":2,"status":"shipped"},{"id":3,"status":"pending"},{"id":4,"status":"delivered"}]` | `{"pending":[{"id":1,"status":"pending"}],"shipped":[{"id":2,"status":"shipped"}]}` | `2` |
+
+| 4 | `[{"id":1,"status":"pending"},{"id":2,"status":"shipped"},{"id":3,"status":"pending"},{"id":4,"status":"delivered"}]` | `{"pending":[{"id":1,"status":"pending"},{"id":3,"status":"pending"}],"shipped":[{"id":2,"status":"shipped"}]}` | `3` |
+
+The final state is shown in the output above.
+
+---
+
+## 13. Combining loop patterns
+
+Maintain multiple independent pieces of state, or run dependent patterns in separate passes.
+
+### Example 13.1 â€” Sales summary
+
+**Problem:** Sales summary. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const sales = [100,300,200,400];
+let total = 0, count = 0, max = sales[0];
+for (let i = 0; i < sales.length; i++) {
+  total += sales[i]; count++;
+  if (sales[i] > max) max = sales[i];
+}
+console.log(total,count,total/count,max);
+```
+
+**Output:**
+
+```text
+1000 4 250 400
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Accumulation, counting and maximum selection share one traversal. Average is calculated afterward.
+
+- `i = 0` initializes the loop variable; `i < sales.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | sales | total | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[100,300,200,400]` | `0` | `0` |
+
+| 2 | `[100,300,200,400]` | `100` | `1` |
+
+| 3 | `[100,300,200,400]` | `400` | `2` |
+
+| 4 | `[100,300,200,400]` | `600` | `3` |
+
+The final state is shown in the output above.
+
+### Example 13.2 â€” Available cart invoice
+
+**Problem:** Available cart invoice. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const cart = [{product:"Bread",price:100,quantity:2,available:true},{product:"Milk",price:80,quantity:3,available:false},{product:"Rice",price:200,quantity:2,available:true}];
+const invoice = [];
+let total = 0, count = 0;
+for (let i = 0; i < cart.length; i++) {
+  if (!cart[i].available) continue;
+  const subtotal = cart[i].price * cart[i].quantity * 0.9;
+  invoice[invoice.length] = {product:cart[i].product,total:subtotal};
+  total += subtotal; count++;
+}
+console.log(invoice,total,count);
+```
+
+**Output:**
+
+```text
+[ { product: 'Bread', total: 180 }, { product: 'Rice', total: 360 } ] 540 2
+```
+
+**Detailed code explanation and expression decomposition:**
+
+continue skips unavailable items. The remaining items are transformed, collected, counted and accumulated.
+
+- `i = 0` initializes the loop variable; `i < cart.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | cart | invoice | total | i |
+
+| --- | --- | --- | --- | --- |
+
+| 1 | `[{"product":"Bread","price":100,"quantity":2,"available":true},{"product":"Milk","price":80,"quantity":3,"available":false},{"product":"Rice","price":200,"quantity":2,"available":true}]` | `[]` | `0` | `0` |
+
+| 2 | `[{"product":"Bread","price":100,"quantity":2,"available":true},{"product":"Milk","price":80,"quantity":3,"available":false},{"product":"Rice","price":200,"quantity":2,"available":true}]` | `[{"product":"Bread","total":180}]` | `180` | `1` |
+
+| 3 | `[{"product":"Bread","price":100,"quantity":2,"available":true},{"product":"Milk","price":80,"quantity":3,"available":false},{"product":"Rice","price":200,"quantity":2,"available":true}]` | `[{"product":"Bread","total":180}]` | `180` | `2` |
+
+The final state is shown in the output above.
+
+### Example 13.3 â€” Classroom report
+
+**Problem:** Classroom report. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const students = [{name:"John",marks:[60,80,70]},{name:"Mary",marks:[90,80,100]},{name:"Peter",marks:[30,40,50]}];
+let classTotal = 0, bestStudent = null;
+const passed = [], failed = [];
+for (let i = 0; i < students.length; i++) {
+  let total = 0;
+  for (let j = 0; j < students[i].marks.length; j++) total += students[i].marks[j];
+  const average = total / students[i].marks.length;
+  const report = {name:students[i].name,average};
+  classTotal += average;
+  if (bestStudent === null || average > bestStudent.average) bestStudent = report;
+  if (average >= 50) passed[passed.length] = report;
+  else failed[failed.length] = report;
+}
+console.log(classTotal/students.length,bestStudent,passed,failed);
+```
+
+**Output:**
+
+```text
+66.66666666666667 { name: 'Mary', average: 90 } [ { name: 'John', average: 70 }, { name: 'Mary', average: 90 } ] [ { name: 'Peter', average: 40 } ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Reset total for each student. The inner loop sums marks. Short-circuit OR avoids accessing a property on null. This assumes nonempty marks and gives each student equal weight.
+
+- `i = 0` initializes the loop variable; `i < students.length` is checked before each iteration; `i++` advances it after the body.
+
+- `j = 0` initializes the loop variable; `j < students[i].marks.length` is checked before each iteration; `j++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | students | classTotal | passed | i | j |
+
+| --- | --- | --- | --- | --- | --- |
+
+| 1 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `0` | `[]` | `0` | â€” |
+
+| 2 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `0` | `[]` | â€” | `0` |
+
+| 3 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `0` | `[]` | â€” | `1` |
+
+| 4 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `0` | `[]` | â€” | `2` |
+
+| 5 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `70` | `[{"name":"John","average":70}]` | `1` | â€” |
+
+| 6 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `70` | `[{"name":"John","average":70}]` | â€” | `0` |
+
+| 7 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `70` | `[{"name":"John","average":70}]` | â€” | `1` |
+
+| 8 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `70` | `[{"name":"John","average":70}]` | â€” | `2` |
+
+| 9 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `160` | `[{"name":"John","average":70},{"name":"Mary","average":90}]` | `2` | â€” |
+
+| 10 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `160` | `[{"name":"John","average":70},{"name":"Mary","average":90}]` | â€” | `0` |
+
+| 11 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `160` | `[{"name":"John","average":70},{"name":"Mary","average":90}]` | â€” | `1` |
+
+| 12 | `[{"name":"John","marks":[60,80,70]},{"name":"Mary","marks":[90,80,100]},{"name":"Peter","marks":[30,40,50]}]` | `160` | `[{"name":"John","average":70},{"name":"Mary","average":90}]` | â€” | `2` |
+
+The final state is shown in the output above.
+
+---
+
+## 14. Recognizing and selecting loop patterns
+
+Identify the desired output, state, initialization, condition, update, stopping rule and final result.
+
+### Example 14.1 â€” Large transactions
+
+**Problem:** Large transactions. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const transactions = [200,700,500,900];
+let count = 0;
+for (let i = 0; i < transactions.length; i++) {
+  if (transactions[i] > 500) count++;
+}
+console.log(count);
+```
+
+**Output:**
+
+```text
+2
+```
+
+**Detailed code explanation and expression decomposition:**
+
+How many means counting. The strict comparison excludes 500.
+
+- `i = 0` initializes the loop variable; `i < transactions.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | transactions | count | i |
+
+| --- | --- | --- | --- |
+
+| 1 | `[200,700,500,900]` | `0` | `0` |
+
+| 2 | `[200,700,500,900]` | `0` | `1` |
+
+| 3 | `[200,700,500,900]` | `1` | `2` |
+
+| 4 | `[200,700,500,900]` | `1` | `3` |
+
+The final state is shown in the output above.
+
+### Example 14.2 â€” Affordable product summary
+
+**Problem:** Affordable product summary. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const products = [{name:"Bread",price:100},{name:"Rice",price:350},{name:"Milk",price:150},{name:"Sugar",price:200}];
+const names = [];
+let total = 0;
+for (let i = 0; i < products.length; i++) {
+  if (products[i].price <= 200) {
+    names[names.length] = products[i].name;
+    total += products[i].price;
+  }
+}
+console.log(names,total);
+```
+
+**Output:**
+
+```text
+[ 'Bread', 'Milk', 'Sugar' ] 450
+```
+
+**Detailed code explanation and expression decomposition:**
+
+Names require filtering and transformation; combined cost requires accumulation.
+
+- `i = 0` initializes the loop variable; `i < products.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | products | names | total | i |
+
+| --- | --- | --- | --- | --- |
+
+| 1 | `[{"name":"Bread","price":100},{"name":"Rice","price":350},{"name":"Milk","price":150},{"name":"Sugar","price":200}]` | `[]` | `0` | `0` |
+
+| 2 | `[{"name":"Bread","price":100},{"name":"Rice","price":350},{"name":"Milk","price":150},{"name":"Sugar","price":200}]` | `["Bread"]` | `100` | `1` |
+
+| 3 | `[{"name":"Bread","price":100},{"name":"Rice","price":350},{"name":"Milk","price":150},{"name":"Sugar","price":200}]` | `["Bread"]` | `100` | `2` |
+
+| 4 | `[{"name":"Bread","price":100},{"name":"Rice","price":350},{"name":"Milk","price":150},{"name":"Sugar","price":200}]` | `["Bread","Milk"]` | `250` | `3` |
+
+The final state is shown in the output above.
+
+### Example 14.3 â€” Above-average sales
+
+**Problem:** Above-average sales. Use a plain loop to produce the required result.
+
+**Solution:**
+
+```javascript
+const sales = [100,400,200,500];
+let total = 0;
+for (let i = 0; i < sales.length; i++) total += sales[i];
+const average = total / sales.length;
+const above = [];
+for (let i = 0; i < sales.length; i++) {
+  if (sales[i] > average) above[above.length] = sales[i];
+}
+console.log(average,above);
+```
+
+**Output:**
+
+```text
+300 [ 400, 500 ]
+```
+
+**Detailed code explanation and expression decomposition:**
+
+The second pass depends on the completed average from the first pass. Filtering before the average is known would be incorrect.
+
+- `i = 0` initializes the loop variable; `i < sales.length` is checked before each iteration; `i++` advances it after the body.
+
+- `i = 0` initializes the loop variable; `i < sales.length` is checked before each iteration; `i++` advances it after the body.
+
+**Trace table (state at entry to each iteration):**
+
+| Step | sales | total | i | average | above |
+
+| --- | --- | --- | --- | --- | --- |
+
+| 1 | `[100,400,200,500]` | `0` | `0` | â€” | â€” |
+
+| 2 | `[100,400,200,500]` | `100` | `1` | â€” | â€” |
+
+| 3 | `[100,400,200,500]` | `500` | `2` | â€” | â€” |
+
+| 4 | `[100,400,200,500]` | `700` | `3` | â€” | â€” |
+
+| 5 | `[100,400,200,500]` | `1200` | `0` | `300` | `[]` |
+
+| 6 | `[100,400,200,500]` | `1200` | `1` | `300` | `[]` |
+
+| 7 | `[100,400,200,500]` | `1200` | `2` | `300` | `[400]` |
+
+| 8 | `[100,400,200,500]` | `1200` | `3` | `300` | `[400]` |
+
+The final state is shown in the output above.
+
+---
+
+## 15. Interactive loop pattern practice (static equivalent)
+
+Use `[20,70,40,90,60]` to practice choosing the correct pattern.
+
+| Pattern | Update | Answer |
+
+| --- | --- | --- |
+
+| Count >= 50 | `count++` | 3 |
+
+| Sum | `total += value` | 280 |
+
+| Maximum | `if (value > max) max = value` | 90 |
+
+| Filter >= 50 | Append matching value | [70,90,60] |
+
+| Transform | Append value Ã— 2 | [40,140,80,180,120] |
+
+| Any >= 50 | Set flag true | true |
+
+## 16. Mastering variable placement
+
+Declare persistent state outside the loop. Declare temporary values inside the loop. In nested loops, declare per-group state inside the outer loop but outside the inner loop.
+
+```javascript
+let total = 0;
+for (let i = 0; i < 3; i++) {
+  total += 10;
+}
+console.log(total); // 30
+
+for (let i = 0; i < 3; i++) {
+  let total = 0;
+  total += 10;
+  console.log(total); // 10 each time
+}
+```
+
+```javascript
+const groups = [[10,20],[30,40]];
+let grandTotal = 0;
+for (let i = 0; i < groups.length; i++) {
+  let groupTotal = 0;
+  for (let j = 0; j < groups[i].length; j++) {
+    groupTotal += groups[i][j];
+  }
+  grandTotal += groupTotal;
+}
+console.log(grandTotal); // 100
+```
+
+| Group | Group total | Grand total |
+
+| --- | --- | --- |
+
+| 0 | 30 | 30 |
+
+| 1 | 70 | 100 |
+
+A temporary discounted price such as `const finalPrice = price * 0.9` belongs inside the loop when it is used only for the current item.
+
+## 17. Applying patterns to different plain loops
+
+```javascript
+const values = [10,20,30];
+let total = 0;
+for (let i = 0; i < values.length; i++) total += values[i];
+console.log(total); // 60
+```
+
+```javascript
+const values = [10,20,30];
+let total = 0;
+let i = 0;
+while (i < values.length) {
+  total += values[i];
+  i++;
+}
+console.log(total); // 60
+```
+
+```javascript
+const values = [10,20,30];
+let total = 0;
+let i = 0;
+if (values.length > 0) {
+  do {
+    total += values[i];
+    i++;
+  } while (i < values.length);
+}
+console.log(total); // 60
+```
+
+```javascript
+const values = [10,20,30];
+let total = 0;
+for (const value of values) total += value;
+console.log(total); // 60
+```
+
+```javascript
+const sales = {monday:100,tuesday:200,wednesday:300};
+let total = 0;
+for (const day in sales) {
+  if (Object.hasOwn(sales, day)) total += sales[day];
+}
+console.log(total); // 600
+```
+
+| Loop | When to use |
+
+| --- | --- |
+
+| for | Known iteration count or index needed |
+
+| while | Condition-controlled repetition |
+
+| do...while | Body must run at least once; guard empty inputs when needed |
+
+| for...of | Values of an iterable |
+
+| for...in | Enumerable object keys |
+
+## 18. Common mistakes
+
+- Resetting persistent variables inside the loop.
+- Confusing counting (`count++`) with accumulation (`total += value`).
+- Using the original index when filtering, creating holes.
+- Initializing maximum to zero for negative data.
+- Resetting a flag after a match.
+- Dividing by the wrong denominator.
+- Confusing break (exit) with continue (skip).
+- Printing before an update when the updated value is required.
+
+## 19. Master reference sheet
+
+| Pattern | Initialization | Update |
+
+| --- | --- | --- |
+
+| Repetition | `i = 0` | `i++` |
+
+| Sequence | Starting value | Step |
+
+| Collection | `[]` | `result[result.length] = value` |
+
+| Count | `0` | `count++` |
+
+| Sum | `0` | `total += value` |
+
+| Product | `1` | `product *= value` |
+
+| Average | Sum and count | Divide after loop |
+
+| Minimum/maximum | First item | Conditional replacement |
+
+| Search | `-1` or `null` | Save match and break |
+
+| Any | `false` | Set true on match |
+
+| All | `true` | Set false on failure |
+
+| Filter | `[]` | Append if condition true |
+
+| Transform | `[]` | Append transformed value |
+
+| Partition | Multiple arrays | Append to appropriate group |
+
+### Mastery checklist
+
+- [ ] Repeat operations
+
+- [ ] Generate sequences
+
+- [ ] Collect values without push()
+
+- [ ] Count matches
+
+- [ ] Accumulate totals
+
+- [ ] Calculate averages
+
+- [ ] Find minimum and maximum
+
+- [ ] Search for values
+
+- [ ] Use Boolean flags
+
+- [ ] Filter values
+
+- [ ] Transform values
+
+- [ ] Partition values
+
+- [ ] Combine patterns
+
+- [ ] Select the correct pattern
+
+- [ ] Place variables correctly
+
+- [ ] Choose an appropriate loop
+
+The central skill is managing state across iterations. Indexed for loops are used as the primary teaching approach, with nested loops introduced progressively and equivalent plain loops shown afterward.
