@@ -28,22 +28,20 @@ By the end of this unit, you should be able to:
 
 - Analyze programming problems and develop solutions independently.
 
-## Table of contents
+## Table of Contents
 
-| **Section** | **Topic**                           |
-|-------------|-------------------------------------|
-| 1           | Introduction to functions           |
-| 2           | Function declaration and invocation |
-| 3           | Function body and operations        |
-| 4           | Parameters and arguments            |
-| 5           | Argument evaluation and matching    |
-| 6           | Missing and extra arguments         |
-| 7           | Default parameters                  |
-| 8           | Primitive value passing             |
-| 9           | Function design and problem-solving |
-| 10          | Common errors and debugging         |
-| 11          | Independent exercises and solutions |
-| 12          | Summary and mastery assessment      |
+1. [Introduction to Functions](#1-introduction-to-functions)
+2. [Function Declaration and Invocation](#2-function-declaration-and-invocation)
+3. [Function Body and Operations](#3-function-body-and-operations)
+4. [Parameters and Arguments](#4-parameters-and-arguments)
+5. [Argument Evaluation and Matching](#5-argument-evaluation-and-matching)
+6. [Missing and Extra Arguments](#6-missing-and-extra-arguments)
+7. [Default Parameters](#7-default-parameters)
+8. [Primitive Value Passing](#8-primitive-value-passing)
+9. [Function Design and Problem-Solving](#9-function-design-and-problem-solving)
+10. [Common Errors and Debugging](#10-common-errors-and-debugging)
+11. [Independent Exercises and Solutions](#11-independent-exercises-and-solutions)
+12. [Summary and Mastery Assessment](#12-summary-and-mastery-assessment)
 
 We will use an adaptive number of beginner, intermediate and advanced examples. Each example will introduce a different behavior, application or programming challenge rather than merely changing the values.
 
